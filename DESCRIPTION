@@ -1,0 +1,11 @@
+Package: tapinto
+Type: Package
+Title: TAPINTO: Tumor Associated Antigen Selection Platform
+Version: 0.1.0
+Authors@R: person("Charles", "Chuang", email = "charleschuang1993@gmail.com", role = c("aut", "cre"))
+Description: Original TAPINTO functions for RNA-seq outlier detection based on cumulative standard deviation analysis. This package contains the core algorithms for identifying tumor-associated antigens through expression level analysis.
+License: GPL-3
+Imports: stats, pROC, mclust, rgl, scatterplot3d, ggplot2
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.2.0
