@@ -1,124 +1,124 @@
 # TAPINTO R Package - GitHub Setup Guide
 
-## 步驟 1: 初始化 Git Repository
+## Step 1: Initialize Git Repository
 
-在 PowerShell 中執行（在 `d:\3. NYCU\bioinformatics_code\tapinto` 資料夾中）：
+Execute in PowerShell (in the `d:\3. NYCU\bioinformatics_code\tapinto` folder):
 
 ```powershell
 cd "d:\3. NYCU\bioinformatics_code\tapinto"
 
-# 初始化 git
+# Initialize git
 git init
 
-# 配置 git（可選，如果尚未全域設定）
+# Configure git (optional, if not already set globally)
 git config user.name "Charles Chuang"
 git config user.email "charleschuang1993@gmail.com"
 
-# 加入所有檔案
+# Add all files
 git add .
 
-# 提交初始版本
+# Commit initial version
 git commit -m "Initial commit: TAPINTO package with core algorithm"
 ```
 
-## 步驟 2: 在 GitHub 上建立 Repository
+## Step 2: Create Repository on GitHub
 
-1. 登入 https://github.com
-2. 點選右上角 "+" → "New repository"
-3. 設定如下：
+1. Log in to https://github.com
+2. Click "+" in the top right corner → "New repository"
+3. Configure as follows:
    - **Repository name**: `tapinto`
    - **Description**: TAPINTO: Tumor Associated Antigen Selection Platform
-   - **Public** (讓其他科學家可以下載)
-   - **Initialize with README**: 不勾選 (已有 README.md)
-   - 點選 "Create repository"
+   - **Public** (so other scientists can download it)
+   - **Initialize with README**: Uncheck (already have README.md)
+   - Click "Create repository"
 
-## 步驟 3: 連接本地與遠端 Repository
+## Step 3: Connect Local and Remote Repository
 
-在 PowerShell 中執行：
+Execute in PowerShell:
 
 ```powershell
 cd "d:\3. NYCU\bioinformatics_code\tapinto"
 
-# 新增遠端 (使用 HTTPS 或 SSH)
-# 若使用 HTTPS (建議初次使用):
+# Add remote (use HTTPS or SSH)
+# For HTTPS (recommended for first-time use):
 git remote add origin https://github.com/charleschuang1993/tapinto.git
 
-# 或使用 SSH (需要設定 SSH key):
+# Or use SSH (requires SSH key setup):
 # git remote add origin git@github.com:charleschuang1993/tapinto.git
 
-# 驗證遠端設定
+# Verify remote configuration
 git remote -v
 
-# 推送到 GitHub
+# Push to GitHub
 git branch -M main
 git push -u origin main
 ```
 
-## 步驟 4: 驗證上傳
+## Step 4: Verify Upload
 
-檢查 GitHub：
-- 瀏覽 https://github.com/charleschuang1993/tapinto
-- 應該能看到 R/tapinto.R, DESCRIPTION, README.md 等檔案
+Check GitHub:
+- Browse https://github.com/charleschuang1993/tapinto
+- You should see R/TAPINTO.R, DESCRIPTION, README.md, and other files
 
-## 步驟 5: 安裝與使用
+## Step 5: Installation and Usage
 
-其他科學家可以透過以下方式安裝：
+Other scientists can install the package using:
 
 ```r
-# 安裝 devtools (如果尚未安裝)
+# Install devtools (if not already installed)
 install.packages("devtools")
 
-# 從 GitHub 安裝 TAPINTO
+# Install TAPINTO from GitHub
 devtools::install_github("charleschuang1993/tapinto")
 
-# 載入與使用
+# Load and use
 library(tapinto)
 
 result <- tapinto(your_data, sample_class, initial_numbers=3, 
                   alpha_level=0.05, gene_list=your_genes)
 ```
 
-## 步驟 6: 未來更新
+## Step 6: Future Updates
 
-當要更新 package 時：
+When updating the package:
 
 ```powershell
 cd "d:\3. NYCU\bioinformatics_code\tapinto"
 
-# 修改程式碼後...
+# After modifying code...
 
 git add .
 git commit -m "Description of changes"
 git push origin main
 ```
 
-## 常見問題
+## Frequently Asked Questions
 
-### 如何認證 GitHub?
+### How to authenticate with GitHub?
 
-若使用 HTTPS，首次推送時會要求輸入：
+For HTTPS, you will be prompted for:
 - **Username**: charleschuang1993
-- **Password**: 使用 Personal Access Token (而非密碼)
-  - 在 GitHub 設定 → Developer settings → Personal access tokens 建立
+- **Password**: Use Personal Access Token (not your password)
+  - Create one in GitHub Settings → Developer settings → Personal access tokens
 
-若使用 SSH，需要先設定 SSH key (進階)
+For SSH, you need to set up an SSH key (advanced)
 
-### 如何建立 Release?
+### How to create a Release?
 
-在 GitHub 上建立正式版本：
-1. 點選 "Releases" 分頁
-2. 點選 "Create a new release"
-3. 填入版本號 (e.g., v0.1.0)
-4. 加入 Release Notes
+Create an official version on GitHub:
+1. Click "Releases" tab
+2. Click "Create a new release"
+3. Enter version number (e.g., v0.1.0)
+4. Add Release Notes
 
-使用者可用以下方式安裝特定版本：
+Users can install a specific version using:
 ```r
 devtools::install_github("charleschuang1993/tapinto@v0.1.0")
 ```
 
-### 如何建立文件網站?
+### How to create documentation website?
 
-可使用 `pkgdown` 自動生成文件網站：
+You can use `pkgdown` to automatically generate documentation:
 
 ```r
 install.packages("pkgdown")
@@ -126,8 +126,8 @@ setwd("d:/3. NYCU/bioinformatics_code/tapinto")
 pkgdown::build_site()
 ```
 
-然後在 GitHub Settings → Pages 啟用 GitHub Pages (docs folder)
+Then enable GitHub Pages in GitHub Settings → Pages (docs folder)
 
 ---
 
-完成！你的 TAPINTO package 已準備好供其他科學家使用。
+Done! Your TAPINTO package is ready for other scientists to use.
